@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Dashboard</title>
+</head>
+<body>
+
+<h2>📊 Customer Churn Dashboard</h2>
+
+<button onclick="loadPreview()">Load Preview</button>
+<button onclick="loadStats()">Load Stats</button>
+<button onclick="loadCorr()">Load Correlation</button>
+<button onclick="loadCov()">Load Covariance</button>
+
+<div id="output" style="margin-top:20px; white-space:pre-wrap;"></div>
+
+<script>
+    const output = document.getElementById("output");
+
+    async function loadPreview() {
+        output.innerHTML = "Loading preview...";
+        const res = await fetch("/api/preview");
+        output.innerHTML = await res.text();
+    }
+
+    async function loadStats() {
+        output.innerHTML = "Loading stats...";
+        const res = await fetch("/api/stats");
+        output.innerHTML = await res.text();
+    }
+
+    async function loadCorr() {
+        output.innerHTML = "Loading correlation...";
+        const res = await fetch("/api/corr");
+        output.innerHTML = await res.text();
+    }
+
+    async function loadCov() {
+        output.innerHTML = "Loading covariance...";
+        const res = await fetch("/api/cov");
+        output.innerHTML = await res.text();
+    }
+</script>
+
+</body>
+</html>
